@@ -1,5 +1,8 @@
-// Funniest Late Excuse: One Sentence, Judged
+// Funniest Late Excuse: One Sentence, Judged (revision: invite-multiplication)
 // Writes the single-sentence excuse to entry.txt in the output directory.
+// The excuse is one sentence of 195 characters: the meeting invite listed the
+// speaker nine times, he declined eight of himself, and the ninth arrived
+// early, took his seat, presented his slides, and adjourned the meeting.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -8,7 +11,7 @@ import { fileURLToPath } from "node:url";
 const scriptDir = fileURLToPath(new URL(".", import.meta.url));
 
 const excuse =
-  "Sorry I'm late — the revolving door spun me through 14 times, the building booked me as a group of 14, and reception is still paging the other 13 of me to this meeting.";
+  "Sorry I'm late — this meeting's invite listed me nine times, I declined eight of me, and the ninth turned up early, took my seat, presented my slides, and adjourned this meeting before I arrived.";
 
 function outputDirectory(): string {
   const fromEnv = process.env.MAKEFUN_OUTPUT_DIR;
@@ -21,6 +24,10 @@ function outputDirectory(): string {
 function main(): void {
   if (excuse.length < 1 || excuse.length > 199) {
     throw new Error(`excuse length ${excuse.length} is outside the 1-199 gate`);
+  }
+  const sentences = excuse.split(/[.!?]+/).filter((part) => part.trim().length > 0);
+  if (sentences.length !== 1) {
+    throw new Error(`excuse must be exactly one sentence, got ${sentences.length}`);
   }
   const dir = outputDirectory();
   mkdirSync(dir, { recursive: true });
