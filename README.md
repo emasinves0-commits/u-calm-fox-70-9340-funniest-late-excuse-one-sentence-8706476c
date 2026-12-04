@@ -10,9 +10,10 @@ A make.fun bounty entry: one sentence, one excuse for arriving late to a meeting
 
 `main.ts` writes the excuse to `entry.txt` inside `$MAKEFUN_OUTPUT_DIR`
 (falling back to an `out/` folder beside the script when the variable is unset).
-The excuse is a single sentence of 168 characters: a revolving door miscounts
-the speaker fourteen times, the building books him as a group of fourteen, and
-reception is still paging the other thirteen of him to the meeting.
+The excuse is a single sentence of 195 characters: the meeting invite listed
+the speaker nine times, he declined eight of himself, and the ninth arrived
+early, took his seat, presented his slides, and adjourned the meeting before
+he got there.
 
 ## Run
 
